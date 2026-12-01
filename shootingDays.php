@@ -84,16 +84,19 @@ $mailSubject = 'Fotostudio84 Shooting-Anfrage';
                 <div class="booking-day">
 
                     <div class="day-header">
-                        <span class="day-name">
-                            <?= htmlspecialchars($dayName) ?>
-                        </span>
-
                         <span class="day-date">
-                            <?= htmlspecialchars($dateFormatted) ?>
+                            <?= htmlspecialchars($dayName) ?> , <?= htmlspecialchars($dateFormatted) ?>
+                        </span>
+                        <span class="day-topic">
+                            Thema "<?= htmlspecialchars($day['topic']) ?>"
                         </span>
 
                         <span class="day-description">
                             <?= htmlspecialchars($day['description']) ?>
+                        </span>
+
+                        <span class="day-teaser">
+                            <?= htmlspecialchars($day['teaser']) ?>
                         </span>
                     </div>
 
@@ -111,8 +114,8 @@ $mailSubject = 'Fotostudio84 Shooting-Anfrage';
                                     $date->format('d.m.Y') .
                                     " von " .
                                     $appointment['time'] .
-                                    " im Studio 84 buchen.\n\n" .
-                                    "Mit freundlichen Grüßen,\n" .
+                                    " im Fotostudio84 buchen.\n\n" .
+                                    "Mit freundlichen Grüssen,\n" .
                                     "[Dein Name]";
 
                                 $mailto = 'mailto:' . $mailAddress .
